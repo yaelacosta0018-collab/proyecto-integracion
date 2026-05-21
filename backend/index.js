@@ -1,12 +1,22 @@
-﻿const { ApolloServer, gql } = require('apollo-server');
+﻿Pones // Conexión a la base de datos NoSQL MongoDB
+const { ApolloServer, gql } = require('apollo-server');
 const mongoose = require('mongoose');
 
-// Conexión automática a la base de datos NoSQL MongoDB en Docker
-mongoose.connect('mongodb://database:27017/FullStackNexusDB')
-  .then(() => console.log("✅ Conectado con éxito a MongoDB"))
-  .catch(err => console.error("❌ Error al conectar a MongoDB:", err));
+// 1. Conexión a la Base de Datos (Cambia la URL por tu cadena de conexión)
+mongoose.connect('mongodb+srv://tu_usuario:tu_password@cluster.mongodb.net/mi_api', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+}).then(() => console.log('🔌 Conectado con éxito a MongoDB'))
+  .catch(err => console.error('Error al conectar a MongoDB:', err));
 
-// Esquema de GraphQL limpio
+// 2. Modelo de la base de datos
+const Proyecto = mongoose.model('Proyecto', {
+  nombre: String,
+  tecnologia: String,
+  desarrollador: String
+});
+
+// 3. Tus Esquemas de GraphQL
 const typeDefs = gql`
   type Proyecto {
     id: ID!
@@ -20,16 +30,17 @@ const typeDefs = gql`
   }
 `;
 
-// Lógica para devolver los datos solicitados
+// 4. Resolvers que buscan DIRECTAMENTE en MongoDB
 const resolvers = {
   Query: {
-    obtenerProyectos: () => [
-      { id: "1", nombre: "FullStack-Docker-Nexus", tecnologia: "GraphQL", desarrollador: "Yael Acosta" }
-    ],
-  },
+    obtenerProyectos: async () => {
+      // Busca todos los proyectos guardados en la base de datos
+      return await Proyecto.find();
+    }
+  }
 };
 
 const server = new ApolloServer({ typeDefs, resolvers });
 server.listen({ port: 4000 }).then(({ url }) => {
-  console.log(`🚀 Servidor backend GraphQL listo en ${url}`);
+  console.log(`🚀 Servidor listo en ${url}`);
 });

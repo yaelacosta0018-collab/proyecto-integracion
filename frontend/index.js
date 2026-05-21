@@ -1,13 +1,31 @@
-﻿const axios = require('axios');
-console.log("🌐 Iniciando interfaz Frontend en el puerto 5173...");
+﻿// Petición POST estructurada para GraphQL usando Axios en tu frontend.
+const axios = require('axios'); // Si usas Node, o import axios from 'axios' si es React
 
-axios.post('http://backend:4000/', {
-  query: "{ obtenerProyectos { nombre tecnologia desarrollador } }"
-})
-.then(res => {
-  console.log("✅ Datos recibidos del Backend con éxito:");
-  console.log(res.data.data.obtenerProyectos);
-})
-.catch(err => {
-  console.log("⏳ Esperando respuesta completa del servidor...");
-});
+// Función para traer los proyectos usando Axios
+async function cargarProyectos() {
+  try {
+    // GraphQL siempre recibe peticiones por POST
+    const respuesta = await axios.post('http://localhost:4000/', {
+      // Aquí le mandas la Query exacta como un string
+      query: `
+        query {
+          obtenerProyectos {
+            nombre
+            tecnologia
+          }
+        }
+      `
+    });
+
+    // Los datos devueltos por GraphQL siempre vienen dentro de: data.data
+    const proyectos = respuesta.data.data.obtenerProyectos;
+    console.log("📊 Proyectos recibidos desde el Frontend:", proyectos);
+    
+    // Aquí puedes meter la lógica para pintarlos en tu pantalla/HTML
+  } catch (error) {
+    console.error("❌ Error al conectar con la API vía Axios:", error);
+  }
+}
+
+// Ejecutamos la función
+cargarProyectos();

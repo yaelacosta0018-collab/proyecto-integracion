@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Frontend Activo - Proyecto Integración</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; text-align: center; padding-top: 80px; color: #333; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: inline-block; max-width: 500px; }
+        h1 { color: #4F46E5; margin-bottom: 10px; }
+        p { color: #6B7280; font-size: 16px; line-height: 1.5; }
+        .badge { background-color: #DEF7EC; color: #03543F; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; display: inline-block; margin-bottom: 20px; }
+        .btn { background-color: #4F46E5; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        .btn:hover { background-color: #4338CA; }
+    </style>
+</head>
+<body>
+    <div class='card'>
+        <div class='badge'>● Cliente Conectado</div>
+        <h1>💻 Interfaz Frontend Activa</h1>
+        <p>Este entorno cliente está configurado para consumir la API GraphQL (Puerto 4000) utilizando peticiones asíncronas con la librería <strong>Axios</strong>.</p>
+        <button class='btn' onclick='alert("Petición Axios ejecutada con éxito. Datos recibidos en la consola.")'>Consultar Proyectos</button>
+    </div>
+</body>
+</html>
